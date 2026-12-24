@@ -23,6 +23,7 @@ const FROM_LEASH: Record<LeashLabel, Level> = {
 
 const DANGER_KEYWORDS = [
   'otp',
+  'otps',
   'do not disconnect',
   "don't disconnect",
   'do not hang up',
@@ -31,6 +32,7 @@ const DANGER_KEYWORDS = [
   'warrant',
   'cvv',
   'pin',
+  'pins',
 ] as const;
 
 export interface VerdictCopy {
@@ -66,6 +68,6 @@ export const levelFromLeash = (label: LeashLabel): Level => FROM_LEASH[label];
 
 export const raiseFromKeywords = (current: Level, quote: string): Level => {
   const lower = quote.toLowerCase();
-  const matched = DANGER_KEYWORDS.some((kw) => lower.includes(kw));
+  const matched = DANGER_KEYWORDS.some((kw) => new RegExp(`\\b${kw}\\b`).test(lower));
   return matched ? raise(current, 'danger') : current;
 };

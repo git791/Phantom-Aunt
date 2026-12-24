@@ -51,8 +51,10 @@ describe('verdict rules', () => {
 
   it('raises to danger on high-risk keywords', () => {
     expect(raiseFromKeywords('verify', 'Please tell me the OTP now')).toBe('danger');
+    expect(raiseFromKeywords('verify', 'Share your ATM pin and pins')).toBe('danger');
     expect(raiseFromKeywords('caught', 'Please tell me the OTP now')).toBe('caught');
     expect(raiseFromKeywords('verify', 'Okay call back later')).toBe('verify');
+    expect(raiseFromKeywords('verify', 'I am shopping')).toBe('verify');
   });
 
   it('never contains "safe", "genuine", or "verified" in verdict copy', () => {
