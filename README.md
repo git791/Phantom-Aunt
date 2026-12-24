@@ -129,6 +129,13 @@ PhantomAunt is built to be used **during the call**, before any money or persona
 - It does not detect cloned voices.
 - English only.
 
+## Privacy
+
+No accounts or database, and the app does not store recordings. If you tap Record,
+the audio is sent to Google's Gemini, and on the free tier Google may use it to
+improve its products. Do not say real account or ID numbers.
+"Use buttons only" sends no audio.
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
