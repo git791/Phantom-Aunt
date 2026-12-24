@@ -16,13 +16,13 @@ Build PhantomAunt exactly as specified. Read `docs/PRD.md`, `docs/TECHNICAL.md` 
 
 ## Build order
 
-| Step | Work                                    | Skill                                             | Deadline (Dec 5) |
-| ---- | --------------------------------------- | ------------------------------------------------- | ---------------- |
-| 1    | Scaffold and deploy skeleton            | `deploy-and-submit`                               | 12:00            |
-| 2    | Domain rules, AI client, screens        | `build-core`, `gemini-integration`, `frontend-ui` | 12:35            |
-| 3    | Tests, security, accessibility, cleanup | `quality-gate`                                    | 12:55            |
-| 4    | README truth check, attempt 1           | `deploy-and-submit`                               | 1:10             |
-| 5    | Fix weakest scores, attempt 2           | `quality-gate`                                    | 1:50             |
+| Step | Work                                    | Skill                                             |
+| ---- | --------------------------------------- | ------------------------------------------------- |
+| 1    | Scaffold and deploy skeleton            | `deploy-and-submit`                               |
+| 2    | Domain rules, AI client, screens        | `build-core`, `gemini-integration`, `frontend-ui` |
+| 3    | Tests, security, accessibility, cleanup | `quality-gate`                                    |
+| 4    | README truth check, attempt 1           | `deploy-and-submit`                               |
+| 5    | Fix weakest scores, attempt 2           | `quality-gate`                                    |
 
 If behind: cut LeashCheck, then audio recording. Manual buttons must work.
 

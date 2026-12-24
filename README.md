@@ -1,26 +1,16 @@
 # PhantomAunt
 
-**AI can copy a voice. It cannot know that your aunt does not exist.**
+Someone calls saying they're family, police or your bank, and wants money now.
+PhantomAunt gives you a made-up question to ask, such as
+"Did Meena aunty reach your place?" If they say yes, they're bluffing. Hang up.
 
-PhantomAunt helps a person on a suspicious call test the caller before any money or data is lost.
+A "no" does not prove they're genuine. Always call back on a number you trust.
 
-> Status: deployed.
+**[Try the live demo](https://fraud-shield-ccc7c.web.app/)** (no sign-up; helpline shown is for India)
 
-- Live demo: https://fraud-shield-ccc7c.web.app/
-- Scam addressed: impersonation calls (family, police, bank)
-- Stage: hook
+![PhantomAunt screens: pick caller, ask question, tap reply, result](docs/screenshots.png)
 
-## Problem statement alignment
-
-| Requirement                        | Feature                                              | Where                   |
-| ---------------------------------- | ---------------------------------------------------- | ----------------------- |
-| AI-powered                         | Gemini writes the test question and judges the reply | `src/ai/`               |
-| Acts at the approach or hook stage | Used during the call                                 | `src/ui/screens/`       |
-| Stops loss                         | "Hang up now" and 1930 button                        | `src/domain/verdict.ts` |
-| One scam, in depth                 | Impersonation calls                                  | `docs/PRD.md`           |
-| Vulnerable users                   | Large type, 3 caller buttons, no sign-up             | `docs/FRONTEND.md`      |
-
-## User workflow
+## How it works
 
 ```mermaid
 flowchart TD
@@ -92,22 +82,30 @@ Firebase setup: create a Spark project, enable AI Logic with the Gemini Develope
 
 ## Demo (60 seconds)
 
-1. A judge plays the caller. Tap Family.
-2. Ask the question on screen. The judge agrees.
+1. A friend plays the caller. Tap Family.
+2. Ask the question on screen. Your friend agrees.
 3. CAUGHT appears.
-4. Run LeashCheck; the judge refuses the callback; the alarm shows.
+4. Run LeashCheck; your friend refuses the callback; the alarm shows.
+
+## Design goals
+
+PhantomAunt is built to be used **during the call**, before any money or personal data is shared:
+
+| Goal                           | How PhantomAunt handles it                          | Where                                               |
+| ------------------------------ | --------------------------------------------------- | --------------------------------------------------- |
+| Works during the call          | Fast flow usable while on speakerphone              | `src/ui/screens/`                                   |
+| Stops loss early               | Clear "Hang up now" warning and India 1930 helpline | `src/domain/verdict.ts`, `src/ui/screens/result.ts` |
+| Focused on impersonation       | Covers family, police, and bank caller scripts      | `src/ai/`                                           |
+| Accessible to vulnerable users | Large type, 3 caller buttons, no sign-up required   | `docs/FRONTEND.md`                                  |
 
 ## Limitations
 
+- Built for India: the emergency call button dials **1930** (India's National Cybercrime Helpline).
 - A careful scammer may deny the detail. The app never calls anyone safe.
 - It does not listen to calls by itself; use speakerphone with a second device, or tap buttons.
 - It does not detect cloned voices.
 - English only.
 
-## Evaluation
-
-_Not yet run. Add results for 10 scam and 10 genuine samples, including misses._
-
 ## Documents
 
-[PRD](docs/PRD.md) · [Technical design](docs/TECHNICAL.md) · [Frontend](docs/FRONTEND.md) · [Security](SECURITY.md) · [Agent rules](AGENTS.md)
+[PRD](docs/PRD.md) · [Technical design](docs/TECHNICAL.md) · [Frontend](docs/FRONTEND.md) · [Security](SECURITY.md) · [Agent rules](AGENTS.md) · [License](LICENSE)

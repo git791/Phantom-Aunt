@@ -84,18 +84,7 @@ Guessing whether a voice is fake is hard. Testing the caller is simpler:
 - Main safety measure: no sample ever produces a "safe" message.
 - A new user reaches a question without help.
 
-## 10. AI score criteria mapping
-
-| Criterion                   | Requirement that serves it  | Evidence in repo               |
-| --------------------------- | --------------------------- | ------------------------------ |
-| Problem Statement Alignment | Sections 1 to 7             | README requirement table       |
-| Code Quality                | Strict types, pure rules    | `src/domain/`, lint config     |
-| Security                    | F8, input limits, App Check | `SECURITY.md`, `firebase.json` |
-| Efficiency                  | One model call per reply    | `src/ai/`                      |
-| Testing                     | F5 and failure paths        | `tests/`                       |
-| Accessibility               | U2, U5, U6                  | `docs/FRONTEND.md` checklist   |
-
-## 11. Risks and limits
+## 10. Risks and limits
 
 | Risk                                           | Handling                                                        |
 | ---------------------------------------------- | --------------------------------------------------------------- |
@@ -104,7 +93,3 @@ Guessing whether a voice is fake is hard. Testing the caller is simpler:
 | The invented name matches a real person        | "I know this name" button                                       |
 | One phone cannot record its own call           | Speakerphone with a second device, or manual buttons            |
 | Model mislabels the reply                      | User can correct the label; the higher risk stays               |
-
-## 12. Release plan
-
-Attempt 1 by 1:10 PM. Attempt 2 by 1:50 PM only if verified, because only the latest counts. Cut order: LeashCheck, then audio recording. Keep tests, README and cleanup.

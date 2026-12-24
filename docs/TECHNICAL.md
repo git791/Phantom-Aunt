@@ -1,6 +1,6 @@
 # PhantomAunt: Technical Design
 
-This is the source of truth for names, types and rules. Snippets are guidance and have not been compiled or run.
+This is the source of truth for names, types and rules. The implementation in `src/` is built, linted, and tested with Vitest; the inline code snippets below are simplified sketches.
 
 ## 1. Architecture
 
